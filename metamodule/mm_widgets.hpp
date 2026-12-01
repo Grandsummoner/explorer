@@ -15,8 +15,9 @@
 //  - STEREO / FREEZE / SHIMMER are round buttons with a light (blue / red /
 //    yellow) instead of squares that fill navy / maroon / brass when lit.
 //  - Knobs are the stock RoundBlackKnob size and look.
-//  - The right-click menu's "Delay Range" setting isn't available on device
-//    (the module keeps whatever range was saved in the patch, default Normal).
+//  - The "Delay Range" setting in appendContextMenu() is left untouched: the
+//    MetaModule SDK shows a ported module's menu items under the module's
+//    "Options" entry, so it should work on device (not yet tested there).
 #include "plugin.hpp"
 
 using namespace rack::componentlibrary;

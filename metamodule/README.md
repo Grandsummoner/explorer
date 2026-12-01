@@ -27,7 +27,7 @@ buttons are `VCVButton` with a separate light, knobs are `RoundBlackKnob`.
 
 Differences on device: STEREO / FREEZE / SHIMMER are round buttons with a light
 (blue / red / yellow) instead of squares that fill when lit; knobs are stock size and
-look; the right-click "Delay Range" menu isn't available (it keeps the range saved in
-the patch, default Normal). The panel PNG in `assets/` is rendered from
+look. The "Delay Range" setting stays in `appendContextMenu()` unchanged; the SDK shows
+a ported module's menu items under the module's "Options" entry on the device. The panel PNG in `assets/` is rendered from
 `res/Explorer.svg` at 240px height (re-render if you change the panel). Only
 `plugin.cpp`, `Explorer.cpp` and `cloud_delay.cpp` are built, same as the Rack Makefile.
