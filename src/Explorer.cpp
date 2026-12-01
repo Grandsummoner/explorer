@@ -1,5 +1,12 @@
 #include "Explorer.hpp"
 
+// MetaModule build (-DMETAMODULE, see metamodule/): the custom NanoVG-drawn
+// widgets below can't render on the device, so that build substitutes
+// stock-based widgets from metamodule/mm_widgets.hpp. The Rack build is unchanged.
+#ifdef METAMODULE
+#include "mm_widgets.hpp"
+#else
+#define MM_WIDGET_ADDPARAM_OVERLOADS
 // Custom Stellar-style button widget: square button with rounded corners and latching lit color
 struct StellarButton : ParamWidget {
     Module* mod = nullptr;
@@ -96,6 +103,7 @@ struct StellarKnob : ParamWidget {
         nvgStroke(args.vg);
     }
 };
+#endif  // METAMODULE
 
 Explorer::Explorer() {
     config(PARAMS_LEN, INPUTS_LEN, OUTPUTS_LEN, LIGHTS_LEN);
@@ -232,6 +240,7 @@ void Explorer::dataFromJson(json_t* rootJ) {
 
 // Module Widget UI
 struct ExplorerWidget : ModuleWidget {
+    MM_WIDGET_ADDPARAM_OVERLOADS
     ExplorerWidget(Explorer* module) {
         setModule(module);
         setPanel(createPanel(asset::plugin(pluginInstance, "res/Explorer.svg")));

@@ -1,0 +1,12 @@
+{
+	"MetaModuleBrandName": "Grandsummoner",
+	"MetaModulePluginMaintainer": "Grandsummoner",
+	"MetaModulePluginMaintainerUrl": "https://github.com/Grandsummoner/explorer",
+	"MetaModuleDescription": "Explorer: 12 HP stereo spatial cloud delay, diffusion reverb, octave shimmer bloom, stereo width and tape flutter, ported from the VCV Rack plugin.",
+	"MetaModuleIncludedModules": [
+		{
+			"slug": "Explorer",
+			"name": "Explorer"
+		}
+	]
+}

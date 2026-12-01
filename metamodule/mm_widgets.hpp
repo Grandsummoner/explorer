@@ -1,0 +1,54 @@
+#pragma once
+// MetaModule-only widget substitutes for Explorer.
+//
+// Only included when building with -DMETAMODULE (see CMakeLists.txt in this
+// folder). The VCV Rack build never sees this file.
+//
+// MetaModule draws Param/Jack/Light widgets itself (no NanoVG), so Explorer's
+// hand-drawn widgets can't render there. Each class below keeps the SAME NAME
+// and the SAME public fields the construction code in Explorer.cpp already
+// sets, but uses the pattern proven on hardware by skyline-mm and the Spaces
+// Command, Intel and Stellar ports: bundled-SVG jacks, plain VCVButton with a
+// separate light child, and plain RoundBlackKnob.
+//
+// Known differences on device (the DSP is identical):
+//  - STEREO / FREEZE / SHIMMER are round buttons with a light (blue / red /
+//    yellow) instead of squares that fill navy / maroon / brass when lit.
+//  - Knobs are the stock RoundBlackKnob size and look.
+//  - The right-click menu's "Delay Range" setting isn't available on device
+//    (the module keeps whatever range was saved in the patch, default Normal).
+#include "plugin.hpp"
+
+using namespace rack::componentlibrary;
+
+struct StellarKnob : RoundBlackKnob {};
+
+struct ExplorerPort : app::SvgPort {
+	ExplorerPort() {
+		setSvg(APP->window->loadSvg(asset::plugin(pluginInstance, "res/ExplorerJack.svg")));
+	}
+};
+#define PJ301MPort ExplorerPort
+
+struct StellarButton : VCVButton {
+	Module* mod = nullptr;
+	int lightId = -1;
+	NVGcolor litColor{};    // ignored on MetaModule (light colour is chosen per button)
+	NVGcolor unlitColor{};  // ignored on MetaModule
+};
+
+// Pulled into ExplorerWidget (see Explorer.cpp): hands the button to the stock
+// addParam(), then adds its light as a separate child at the button centre.
+#define MM_WIDGET_ADDPARAM_OVERLOADS \
+    using ModuleWidget::addParam; \
+    void addParam(StellarButton* b) { \
+        ModuleWidget::addParam(static_cast<app::SvgSwitch*>(b)); \
+        if (b->lightId < 0) return; \
+        Vec c = b->box.pos.plus(b->box.size.div(2.f)); \
+        if (b->lightId == Explorer::FREEZE_LIGHT) \
+            addChild(createLightCentered<MediumSimpleLight<RedLight>>(c, b->mod, b->lightId)); \
+        else if (b->lightId == Explorer::SHIMMER_LIGHT) \
+            addChild(createLightCentered<MediumSimpleLight<YellowLight>>(c, b->mod, b->lightId)); \
+        else \
+            addChild(createLightCentered<MediumSimpleLight<BlueLight>>(c, b->mod, b->lightId)); \
+    }
