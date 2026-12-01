@@ -22,12 +22,12 @@ Needs cmake >= 3.22, ninja, and `arm-none-eabi-gcc` 12.2/12.3/15.3.
 Only widgets (see `mm_widgets.hpp`); the module/DSP code is shared. MetaModule draws
 knobs/buttons/lights itself, so the custom NanoVG widgets are swapped for ones built
 the same way as skyline-mm (proven on hardware): jacks are `app::SvgPort` using a
-bundled SVG (`svg/ExplorerJack.svg`, pre-rendered 1:1 to `assets/ExplorerJack.png`),
-buttons are `VCVButton` with a separate light, knobs are `RoundBlackKnob`.
+bundled SVG (`svg/ExplorerJack.svg`, pre-rendered at device pixel size (mm x 1.868) to `assets/ExplorerJack.png`),
+buttons are `VCVButton` with a separate light, knobs are `SvgKnob` with bundled art (original size, dark body).
 
 Differences on device: STEREO / FREEZE / SHIMMER are round buttons with a light
-(blue / red / yellow) instead of squares that fill when lit; knobs are stock size and
-look. The "Delay Range" setting stays in `appendContextMenu()` unchanged; the SDK shows
+(blue / red / yellow) instead of squares that fill when lit; knobs are bundled art at the
+original 5.6 mm size. The "Delay Range" setting stays in `appendContextMenu()` unchanged; the SDK shows
 a ported module's menu items under the module's "Options" entry on the device. The panel PNG in `assets/` is rendered from
 `res/Explorer.svg` at 240px height (re-render if you change the panel). Only
 `plugin.cpp`, `Explorer.cpp` and `cloud_delay.cpp` are built, same as the Rack Makefile.

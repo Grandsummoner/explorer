@@ -9,12 +9,12 @@
 // and the SAME public fields the construction code in Explorer.cpp already
 // sets, but uses the pattern proven on hardware by skyline-mm and the Spaces
 // Command, Intel and Stellar ports: bundled-SVG jacks, plain VCVButton with a
-// separate light child, and plain RoundBlackKnob.
+// separate light child, and bundled-SVG knob.
 //
 // Known differences on device (the DSP is identical):
 //  - STEREO / FREEZE / SHIMMER are round buttons with a light (blue / red /
 //    yellow) instead of squares that fill navy / maroon / brass when lit.
-//  - Knobs are the stock RoundBlackKnob size and look.
+//  - Knobs are bundled SvgKnob art at the original 5.6 mm size (dark body, light pointer).
 //  - The "Delay Range" setting in appendContextMenu() is left untouched: the
 //    MetaModule SDK shows a ported module's menu items under the module's
 //    "Options" entry, so it should work on device (not yet tested there).
@@ -22,7 +22,13 @@
 
 using namespace rack::componentlibrary;
 
-struct StellarKnob : RoundBlackKnob {};
+struct StellarKnob : app::SvgKnob {
+	StellarKnob() {
+		minAngle = -0.8f * (float) M_PI;
+		maxAngle = 0.8f * (float) M_PI;
+		setSvg(APP->window->loadSvg(asset::plugin(pluginInstance, "res/ExplorerKnob.svg")));
+	}
+};
 
 struct ExplorerPort : app::SvgPort {
 	ExplorerPort() {
